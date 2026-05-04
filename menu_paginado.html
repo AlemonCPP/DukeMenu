@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Paginado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap');
+        
+        * { box-sizing: border-box; }
+        
+        @page {
+            size: 1080px 1920px;
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', sans-serif;
+            color: #ffffff;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .page {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            page-break-after: always;
+            break-after: page;
+            background-image: url('fondo.png'); background-color: #6a6a60; background-size: cover; background-position: center top;
+            padding: 100px 80px;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            font-size: 5.5em;
+            margin-top: 40px;
+            margin-bottom: 80px;
+            letter-spacing: 12px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+
+        .category {
+            margin-bottom: 60px;
+        }
+
+        .category-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+            padding-bottom: 8px;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: right;
+            font-weight: 400;
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.7);
+            padding-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        th.th-name { text-align: left; }
+        
+        td {
+            padding: 14px 0;
+            text-transform: uppercase;
+            font-size: 1.25em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+        
+        td.name {
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            width: 50%;
+        }
+        
+        td.ml {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            width: 15%;
+        }
+        
+        td.copa, td.botella {
+            text-align: right;
+            font-weight: 400;
+            width: 17.5%;
+        }
+        
+        .single-price th { text-align: right; }
+        .single-price td.botella { width: 35%; }
+        .single-col th:nth-child(2) { text-align: center; }
+        .single-col th:nth-child(3) { text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        
+        <div class="category">
+            <div class="category-title">MEZCAL</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">400 CONEJOS JOVEN</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$180.00</td>
+                    <td class="botella">$2,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">UNION JOVEN</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$2,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MONTELOBOS JOVEN</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,000.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">GINEBRA</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">BEEFEATER LONDON</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$180.00</td>
+                    <td class="botella">$2,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BOMBAY SAPPHIRE</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$180.00</td>
+                    <td class="botella">$2,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">HENDRICK'S</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$250.00</td>
+                    <td class="botella">$3,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">TANQUERAY TEN</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">TANQUERAY LONDON</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$180.00</td>
+                    <td class="botella">$2,300.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">CHAMPAGNE</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">DOM PERIGNON LUMINOUS</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$15,600.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ARMAND DE BRIGNAC</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$26,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MOËT CHANDON ICE ROSE</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$5,600.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MOËT CHANDON ICE</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$5,200.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MOËT CHANDON NÉCTAR</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$4,200.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MOËT CHANDON NÉCTAR ROSE</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$4,800.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MOËT CHANDON BRUT</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,900.00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="page">
+        <div class="category">
+            <div class="category-title">VODKA</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">ABSOLUT AZUL</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ABSOLUT MANDRIN</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ABSOLUT PEARS</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ABSOLUT SMOKY PIÑA</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ABSOLUT RASPBERRI</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BELVEDERE PURE</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$190.00</td>
+                    <td class="botella">$3,500.00</td>
+                </tr>
+                <tr>
+                    <td class="name">GREY GOOSE</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$190.00</td>
+                    <td class="botella">$3,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">SMIRNOFF</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$150.00</td>
+                    <td class="botella">$1,900.00</td>
+                </tr>
+                <tr>
+                    <td class="name">SMIRNOFF X1 TAMARINDO</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$150.00</td>
+                    <td class="botella">$1,900.00</td>
+                </tr>
+                <tr>
+                    <td class="name">STOLI</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">BRANDY</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">TORRES 10</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$160.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">TORRES 20</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,400.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">COÑAC</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">HENNESSY VS</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">HENNESSY VSOP</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$290.00</td>
+                    <td class="botella">$3,900.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MARTELL VS</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MARTELL VSOP</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$280.00</td>
+                    <td class="botella">$3,500.00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="page">
+        <div class="category">
+            <div class="category-title">WHISKY</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">BUCHANAN'S 12 AÑOS</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$220.00</td>
+                    <td class="botella">$3,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BUCHANAN'S 18 AÑOS</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$5,800.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BUCHANAN'S MASTER</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$4,200.00</td>
+                </tr>
+                <tr>
+                    <td class="name">CHIVAS REGAL 12</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$220.00</td>
+                    <td class="botella">$3,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">GLENFIDDICH 12</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,900.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JACK DANIEL'S</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$180.00</td>
+                    <td class="botella">$2,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JACK DANIEL'S HONEY</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$2,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JW. RED LABEL</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JW. BLACK LABEL</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$250.00</td>
+                    <td class="botella">$3,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JW. GREEN LABEL</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$5,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JW. GOLD LABEL</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$5,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JW. BLUE LABEL</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$15,600.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MACALLAN 12</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$400.00</td>
+                    <td class="botella">$5,400.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">LICORES</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">HPNOTIQ</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$180.00</td>
+                    <td class="botella">$3,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JAGERMEISTER</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$155.00</td>
+                    <td class="botella">$2,600.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BAILEYS</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$145.00</td>
+                    <td class="botella">$2,000.00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="page">
+        <div class="category">
+            <div class="category-title">TEQUILA</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">TRADICIONAL REPOSADO</td>
+                    <td class="ml">695</td>
+                    <td class="copa">$170.00</td>
+                    <td class="botella">$2,200.00</td>
+                </tr>
+                <tr>
+                    <td class="name">TRADICIONAL PLATA</td>
+                    <td class="ml">695</td>
+                    <td class="copa">$160.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DON JULIO BLANCO</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$200.00</td>
+                    <td class="botella">$2,700.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DON JULIO REPOSADO</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$210.00</td>
+                    <td class="botella">$2,900.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DON JULIO 70</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$250.00</td>
+                    <td class="botella">$3,800.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DON JULIO 1942</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$9,500.00</td>
+                </tr>
+                <tr>
+                    <td class="name">HERRADURA REPOSADO</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$210.00</td>
+                    <td class="botella">$2,600.00</td>
+                </tr>
+                <tr>
+                    <td class="name">HERRADURA ULTRA</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$220.00</td>
+                    <td class="botella">$3,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DOBEL DIAMANTE</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$230.00</td>
+                    <td class="botella">$3,500.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DOBEL 50 AÑOS</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$8,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DOBEL DIAMANTE MISIL 3000</td>
+                    <td class="ml">3000</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$10,800.00</td>
+                </tr>
+                <tr>
+                    <td class="name">DOBEL DIAMANTE 1750</td>
+                    <td class="ml">1750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$6,900.00</td>
+                </tr>
+                <tr>
+                    <td class="name">CLASE AZUL</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$11,900.00</td>
+                </tr>
+                <tr>
+                    <td class="name">1800 CRISTALINO</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$3,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">CENTENARIO PLATA</td>
+                    <td class="ml">700</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="page">
+        <div class="category">
+            <div class="category-title">RON</div>
+            <table>
+                <tr><th class="th-name"></th><th style="text-align:center">ml</th><th>copa</th><th>botella</th></tr>
+                <tr>
+                    <td class="name">BACARDI MANGO CHILE</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$150.00</td>
+                    <td class="botella">$2,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BACARDI CARTA BLANCA</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$160.00</td>
+                    <td class="botella">$2,100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BACARDI CARTA BLANCA 3 LITROS</td>
+                    <td class="ml"></td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$7,200.00</td>
+                </tr>
+                <tr>
+                    <td class="name">CAPTAIN MORGAN</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$150.00</td>
+                    <td class="botella">$2,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MATUSALEM CLASICO</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$150.00</td>
+                    <td class="botella">$2,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MATUSALEM GRAN RESERVA 15</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$160.00</td>
+                    <td class="botella">$2,300.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MATUSALEM PLATINO</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$150.00</td>
+                    <td class="botella">$2,000.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ZACAPA 23</td>
+                    <td class="ml">750</td>
+                    <td class="copa">$280.00</td>
+                    <td class="botella">$3,800.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ZACAPA XO</td>
+                    <td class="ml">750</td>
+                    <td class="copa">N/A</td>
+                    <td class="botella">$8,400.00</td>
+                </tr>
+                <tr>
+                    <td class="name">HAVANA 7 AÑOS</td>
+                    <td class="ml">700</td>
+                    <td class="copa">$160.00</td>
+                    <td class="botella">$2,200.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">COCTELES</div>
+            <table class="single-price single-col">
+                <tr><th class="th-name"></th><th>ml</th><th>precio</th></tr>
+                <tr>
+                    <td class="name">CARAJILLO</td>
+                    <td class="ml"></td>
+                    <td class="botella">$190.00</td>
+                </tr>
+                <tr>
+                    <td class="name">PIÑA COLADA</td>
+                    <td class="ml"></td>
+                    <td class="botella">$150.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">SHOTS</div>
+            <table class="single-price single-col">
+                <tr><th class="th-name"></th><th>ml</th><th>precio</th></tr>
+                <tr>
+                    <td class="name">PERLA NEGRA</td>
+                    <td class="ml"></td>
+                    <td class="botella">$190.00</td>
+                </tr>
+                <tr>
+                    <td class="name">PERLA ROSA</td>
+                    <td class="ml"></td>
+                    <td class="botella">$190.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BUFANDA NEGRA</td>
+                    <td class="ml"></td>
+                    <td class="botella">$190.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BUFANDA AZUL</td>
+                    <td class="ml"></td>
+                    <td class="botella">$210.00</td>
+                </tr>
+                <tr>
+                    <td class="name">LAMBORGHINI</td>
+                    <td class="ml"></td>
+                    <td class="botella">$230.00</td>
+                </tr>
+                <tr>
+                    <td class="name">REVOLVER</td>
+                    <td class="ml"></td>
+                    <td class="botella">$280.00</td>
+                </tr>
+                <tr>
+                    <td class="name">CAMARA GAS</td>
+                    <td class="ml"></td>
+                    <td class="botella">$250.00</td>
+                </tr>
+                <tr>
+                    <td class="name">GRANADA DE MANO</td>
+                    <td class="ml"></td>
+                    <td class="botella">$230.00</td>
+                </tr>
+                <tr>
+                    <td class="name">ABC</td>
+                    <td class="ml"></td>
+                    <td class="botella">$190.00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="page">
+        <div class="category">
+            <div class="category-title">CERVEZA</div>
+            <table class="single-price single-col">
+                <tr><th class="th-name"></th><th>ml</th><th>precio</th></tr>
+                <tr>
+                    <td class="name">CORONA</td>
+                    <td class="ml">355</td>
+                    <td class="botella">$80.00</td>
+                </tr>
+                <tr>
+                    <td class="name">CORONA 00</td>
+                    <td class="ml">355</td>
+                    <td class="botella">$80.00</td>
+                </tr>
+                <tr>
+                    <td class="name">STELLA ARTOIS</td>
+                    <td class="ml">330</td>
+                    <td class="botella">$90.00</td>
+                </tr>
+                <tr>
+                    <td class="name">MICHELOB ULTRA</td>
+                    <td class="ml">355</td>
+                    <td class="botella">$90.00</td>
+                </tr>
+            </table>
+        </div>
+        <div class="category">
+            <div class="category-title">VARIOS</div>
+            <table class="single-price single-col">
+                <tr><th class="th-name"></th><th>ml</th><th>precio</th></tr>
+                <tr>
+                    <td class="name">AGUA EMBOTELLADA</td>
+                    <td class="ml">355</td>
+                    <td class="botella">$50.00</td>
+                </tr>
+                <tr>
+                    <td class="name">REFRESCOS</td>
+                    <td class="ml">355</td>
+                    <td class="botella">$50.00</td>
+                </tr>
+                <tr>
+                    <td class="name">PERRIER</td>
+                    <td class="ml">330</td>
+                    <td class="botella">$90.00</td>
+                </tr>
+                <tr>
+                    <td class="name">BOOST</td>
+                    <td class="ml">235</td>
+                    <td class="botella">$90.00</td>
+                </tr>
+                <tr>
+                    <td class="name">RED BULL</td>
+                    <td class="ml">250</td>
+                    <td class="botella">$100.00</td>
+                </tr>
+                <tr>
+                    <td class="name">VASO DE JUGO</td>
+                    <td class="ml">355</td>
+                    <td class="botella">$50.00</td>
+                </tr>
+                <tr>
+                    <td class="name">JARRA JUGO</td>
+                    <td class="ml">1000</td>
+                    <td class="botella">$150.00</td>
+                </tr>
+                <tr>
+                    <td class="name">COCTEL ROJO</td>
+                    <td class="ml"></td>
+                    <td class="botella">$150.00</td>
+                </tr>
+                <tr>
+                    <td class="name">COCTEL BLANCO</td>
+                    <td class="ml"></td>
+                    <td class="botella">$150.00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
